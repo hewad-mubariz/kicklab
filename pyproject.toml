@@ -1,0 +1,55 @@
+[project]
+name = "kicklab-lab"
+version = "0.1.0"
+description = "Offline research laboratory for football-juggling video analysis: ball detection, tracking and deterministic touch estimation."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "KickLab" }]
+
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26,<3",
+    "opencv-python>=4.9",
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+# Only needed to take a trained detector to a phone. ONNX is the common
+# intermediate: both CoreML (iOS) and ncnn (cross-platform) consume it, so the
+# export is verified once here rather than twice downstream.
+export = [
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "onnxscript>=0.1",
+    "coremltools>=8.0",
+]
+
+[project.scripts]
+kicklab-lab = "kicklab_lab.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kicklab_lab"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

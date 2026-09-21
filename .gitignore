@@ -1,0 +1,46 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Environments ---
+.venv/
+venv/
+env/
+
+# --- Tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.DS_Store
+
+# --- Model weights (downloaded on demand, never committed) ---
+*.pth
+*.pt
+*.onnx
+*.bin
+checkpoints/
+weights/
+
+# --- Laboratory data ---
+# Experiment outputs and input footage stay local: this project never uploads
+# video, and videos should not enter version control either.
+runs/
+samples/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.m4v
+
+# Keep the directory structure without the contents.
+!runs/.gitkeep
+!samples/.gitkeep
